@@ -49,11 +49,11 @@ def _parse_time(value: str) -> datetime:
         millis = int(value[6:].split(")")[0].split("+")[0].split("-")[0])
         return datetime.fromtimestamp(millis / 1000)
     value = value.replace("Z", "+00:00")
-    if "." in value:  # trim fractional seconds beyond microseconds
+    if "." in value:  # Python 3.10 accepts exactly 6 fractional digits
         head, _, tail = value.partition(".")
-        digits = "".join(ch for ch in tail if ch.isdigit())
+        digits = tail[: len(tail) - len(tail.lstrip("0123456789"))]
         zone = tail[len(digits):]
-        value = f"{head}.{digits[:6]}{zone}"
+        value = f"{head}.{digits[:6].ljust(6, '0')}{zone}"
     return datetime.fromisoformat(value).replace(tzinfo=None)
 
 
