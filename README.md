@@ -11,30 +11,34 @@
   <img src="https://img.shields.io/badge/license-MIT-C8F58A?style=flat-square&labelColor=0F1311" alt="MIT license"/>
 </p>
 
-Sentinel reads the logs your servers already write, finds attacks in them, and explains what happened. It combines two layers of detection:
+<div dir="rtl">
 
-1. **Rules** for known attack patterns such as brute force, password spraying, SQL injection, credential dumping and log tampering. Every rule is mapped to a MITRE ATT&CK technique.
-2. **Machine learning** that profiles every source IP and flags behavior that does not look like anything else in the log, even when no rule matches.
+يقرأ Sentinel السجلات التي تكتبها خوادمك بالفعل، ويكتشف ما فيها من هجمات، ويشرح ما حدث. ويجمع بين طبقتين من الكشف:
 
-Results are available from the command line, a REST API and a live dashboard, with optional alerts to Telegram or Discord.
+1. **القواعد**: تكشف أنماط الهجوم المعروفة، مثل brute force، وpassword spraying، وSQL injection، وcredential dumping، والعبث بالسجلات. وكل قاعدة مرتبطة بتقنية من تقنيات MITRE ATT&CK.
+2. **تعلم الآلة**: يبني ملفا سلوكيا لكل عنوان IP مصدر، وينبّه إلى أي سلوك لا يشبه شيئا آخر في السجل، حتى لو لم تنطبق عليه أي قاعدة.
+
+النتائج متاحة من سطر الأوامر، وعبر REST API، وفي لوحة متابعة مباشرة، مع تنبيهات اختيارية إلى Telegram أو Discord.
 
 <p align="center">
-  <img src="docs/dashboard.jpg" width="90%" alt="Sentinel dashboard"/>
+  <img src="docs/dashboard.jpg" width="90%" alt="لوحة متابعة Sentinel"/>
 </p>
 
-## Features
+## المزايا
 
-- **Three log sources out of the box:** Linux `auth.log` and `secure`, Nginx and Apache access logs, and Windows Security events.
-- **Automatic format detection:** point it at a file and it figures out what it is.
-- **18 detections, 17 of them mapped to MITRE ATT&CK techniques**, from reconnaissance to impact.
-- **Compromise correlation:** a brute force followed by a successful login from the same IP is raised as a critical incident, not two separate events.
-- **Context-aware severity:** a SQL injection that returned HTTP 200, or a `.git` folder that was actually served, is ranked higher than a blocked attempt.
-- **Explainable anomaly detection:** every ML alert says which behaviors made the source stand out.
-- **Live dashboard** with timeline, severity breakdown, top threat sources and expandable evidence for each alert.
-- **REST API** with optional API key, upload limits and alert de-duplication.
-- **Push notifications** to Telegram and Discord for alerts above a chosen severity.
+- **ثلاثة مصادر للسجلات مدعومة مباشرة:** سجلات `auth.log` و`secure` في Linux، وسجلات الوصول في Nginx وApache، وأحداث Security في Windows.
+- **التعرف التلقائي على الصيغة:** أعطه أي ملف، وسيعرف نوعه بنفسه.
+- **18 حالة كشف، منها 17 مرتبطة بتقنيات MITRE ATT&CK**، من الاستطلاع حتى التأثير.
+- **ربط الأحداث لكشف الاختراق:** إذا نجح الدخول من عنوان IP بعد هجوم brute force منه، يعدّ Sentinel ذلك حادثة حرجة واحدة، لا حدثين منفصلين.
+- **خطورة تراعي السياق:** محاولة SQL injection ردّ عليها الخادم بـ HTTP 200، أو مجلد <span dir="ltr">`.git`</span> أرسله فعلا، تأخذ خطورة أعلى من محاولة تم حجبها.
+- **كشف السلوك الشاذ (anomaly detection) القابل للتفسير:** كل تنبيه يصدر عن تعلم الآلة يذكر السلوكيات التي ميّزت المصدر عن غيره.
+- **لوحة متابعة مباشرة** فيها خط زمني، وتوزيع التنبيهات حسب الخطورة، وأبرز مصادر التهديد، وأدلة كل تنبيه تظهر عند توسيعه.
+- **واجهة REST API** مع مفتاح API اختياري، وحدود للرفع، ومنع تكرار التنبيهات.
+- **إشعارات فورية** إلى Telegram وDiscord للتنبيهات التي تتجاوز مستوى خطورة تختاره.
 
-## Quick start
+## البدء السريع
+
+</div>
 
 ```bash
 git clone https://github.com/RiyadhAlotaibi/sentinel.git
@@ -47,7 +51,11 @@ sentinel demo                    # writes sample logs with embedded attacks to .
 sentinel scan samples/auth.log samples/access.log samples/security.jsonl
 ```
 
-Example output:
+<div dir="rtl">
+
+مثال على المخرجات:
+
+</div>
 
 ```text
 Sentinel 0.1.0: 1143 events, 18 alerts
@@ -67,53 +75,61 @@ Sentinel 0.1.0: 1143 events, 18 alerts
            unusually high request rate. Anomaly score -0.305.
 ```
 
-`sentinel scan` exits with code `1` when it finds high or critical alerts, so it can fail a CI job or a cron check.
+<div dir="rtl">
 
-## Dashboard
+ينتهي الأمر `sentinel scan` برمز الخروج `1` إذا وجد تنبيهات خطورتها عالية أو حرجة، لذا يمكنك استخدامه لإفشال مهمة CI أو فحص cron.
+
+## لوحة المتابعة
+
+</div>
 
 ```bash
 sentinel ingest samples/*.log samples/*.jsonl --db sentinel.db
 sentinel serve --db sentinel.db
 ```
 
-Open <http://127.0.0.1:8000> to see the dashboard, or <http://127.0.0.1:8000/docs> for the interactive API reference. You can also upload new log files straight from the dashboard.
+<div dir="rtl">
+
+افتح <http://127.0.0.1:8000> لترى لوحة المتابعة، أو <http://127.0.0.1:8000/docs> لمرجع API التفاعلي. ويمكنك أيضا رفع ملفات سجلات جديدة من لوحة المتابعة مباشرة.
 
 <p align="center">
-  <img src="docs/alerts.jpg" width="90%" alt="Alert list with evidence"/>
+  <img src="docs/alerts.jpg" width="90%" alt="قائمة التنبيهات مع الأدلة"/>
 </p>
 
-## Detections
+## حالات الكشف
 
-| Detection | Source | Severity | MITRE ATT&CK |
-|:---|:---|:---:|:---:|
-| Brute-force login attempt | SSH, Windows | High | T1110.001 |
-| Password spraying | SSH, Windows | High | T1110.003 |
-| Successful login after brute force | SSH, Windows | Critical | T1078 |
-| Web application attack (SQLi, XSS, traversal, LFI, command injection) | Web | High / Critical | T1190 |
-| Vulnerability scanner user agent | Web | Medium | T1595.002 |
-| Directory and file enumeration | Web | Medium | T1595.003 |
-| Probe for sensitive files (`.env`, `.git`, backups) | Web | Medium / High | T1083 |
-| Credential dumping tool | Windows, Linux | Critical | T1003 |
-| Shadow copy deletion | Windows | Critical | T1490 |
-| Reverse shell | Windows, Linux | Critical | T1059.004 |
-| Encoded or hidden PowerShell | Windows | High | T1059.001 |
-| Remote file download (`certutil`, `curl \| sh`) | Windows, Linux | High | T1105 |
-| Signed binary proxy execution | Windows | High | T1218 |
-| Local account created | Windows, Linux | Medium | T1136.001 |
-| Account added to an admin group | Windows | High | T1098 |
-| Security log cleared | Windows | Critical | T1070.001 |
-| Root shell opened with sudo | Linux | Low | T1548.003 |
-| Anomalous behavior (machine learning) | All | Medium / High | |
+| حالة الكشف | المصدر | الخطورة | MITRE ATT&CK |
+|---:|---:|:---:|:---:|
+| محاولة دخول بأسلوب brute force | SSH وWindows | عالية | T1110.001 |
+| هجوم password spraying | SSH وWindows | عالية | T1110.003 |
+| دخول ناجح بعد هجوم brute force | SSH وWindows | حرجة | T1078 |
+| هجوم على تطبيق ويب (SQLi، XSS، traversal، LFI، command injection) | الويب | عالية / حرجة | T1190 |
+| user agent لأداة فحص ثغرات | الويب | متوسطة | T1595.002 |
+| استكشاف المجلدات والملفات | الويب | متوسطة | T1595.003 |
+| البحث عن ملفات حساسة (<span dir="ltr">`.env`</span>، <span dir="ltr">`.git`</span>، النسخ الاحتياطية) | الويب | متوسطة / عالية | T1083 |
+| أداة credential dumping | Windows وLinux | حرجة | T1003 |
+| حذف نسخ shadow copy | Windows | حرجة | T1490 |
+| اتصال reverse shell | Windows وLinux | حرجة | T1059.004 |
+| أوامر PowerShell مرمّزة أو مخفية | Windows | عالية | T1059.001 |
+| تنزيل ملفات من مصدر بعيد (`certutil`، `curl \| sh`) | Windows وLinux | عالية | T1105 |
+| تنفيذ بالوكالة عبر ملف تنفيذي موقّع (signed binary proxy execution) | Windows | عالية | T1218 |
+| إنشاء حساب محلي | Windows وLinux | متوسطة | T1136.001 |
+| إضافة حساب إلى مجموعة مسؤولين | Windows | عالية | T1098 |
+| مسح سجل Security | Windows | حرجة | T1070.001 |
+| فتح shell بصلاحيات root عبر sudo | Linux | منخفضة | T1548.003 |
+| سلوك شاذ (تعلم الآلة) | جميع المصادر | متوسطة / عالية | |
 
-## How the anomaly detection works
+## كيف يعمل كشف السلوك الشاذ
 
-For every source IP, Sentinel builds a behavior profile from eight features: request volume, request rate, login failure rate, HTTP error rate, accounts tried, distinct URLs, distinct user agents and night-time activity. The profiles are log-scaled, standardized and scored with an [Isolation Forest](https://scikit-learn.org/stable/modules/outlier_detection.html#isolation-forest).
+يبني Sentinel لكل عنوان IP مصدر ملفا سلوكيا من ثماني خصائص: عدد الطلبات، ومعدل الطلبات، ونسبة فشل تسجيل الدخول، ونسبة أخطاء HTTP، وعدد الحسابات التي جرّبها، وعدد عناوين URL المختلفة، وعدد قيم user agent المختلفة، والنشاط الليلي. ثم يحوّل قيم هذه الملفات إلى مقياس لوغاريتمي، ويوحّد مقاييسها، ويقيّمها بنموذج [Isolation Forest](https://scikit-learn.org/stable/modules/outlier_detection.html#isolation-forest).
 
-An IP is flagged only when its score passes a fixed margin, so the model does not force a quota of alerts on clean logs. The alert names the two features that deviate most, which turns "the model says so" into something an analyst can verify. IPs already caught by a rule are skipped so the same incident is not reported twice.
+لا يرفع Sentinel تنبيها عن عنوان IP إلا إذا تجاوزت درجته هامشا ثابتا، فلا يفرض النموذج حصة من التنبيهات على سجلات نظيفة. ويذكر التنبيه الخاصيتين الأكثر انحرافا، فيتحول الأمر من مجرد "النموذج يقول ذلك" إلى شيء يستطيع المحلل التحقق منه. ويتخطى النموذج العناوين التي سبق أن كشفتها قاعدة، حتى لا تظهر الحادثة نفسها مرتين.
 
-In the demo data the model catches a scraper that pulls 260 product pages in three minutes at 1 AM. No rule matches it: every request is valid and returns HTTP 200.
+في بيانات العرض التجريبي، يلتقط النموذج برنامج scraper يسحب 260 صفحة منتجات في ثلاث دقائق عند الساعة 1 بعد منتصف الليل. ولا تنطبق عليه أي قاعدة: فكل طلب سليم، ويعود بـ HTTP 200.
 
-## Architecture
+## البنية
+
+</div>
 
 ```text
                  +-------------------+
@@ -146,34 +162,42 @@ sentinel/
 tests/           parsers, rules, anomaly model, API
 ```
 
-## REST API
+<div dir="rtl">
 
-| Method | Endpoint | Description |
-|:---|:---|:---|
-| `POST` | `/api/ingest` | Upload a log file (multipart, field `file`; optional `fmt`, `use_ml`) |
-| `GET` | `/api/alerts` | List alerts, filter with `?severity=critical` |
-| `GET` | `/api/alerts/{id}` | Alert details with evidence |
-| `GET` | `/api/events` | Recent events, filter with `?source=web&ip=...` |
-| `GET` | `/api/stats` | Totals, severity breakdown, timeline and top sources |
-| `GET` | `/api/health` | Health check |
+## واجهة REST API
+
+| الطريقة | المسار | الوصف |
+|---:|---:|---:|
+| `POST` | <span dir="ltr">`/api/ingest`</span> | رفع ملف سجل (بصيغة multipart في الحقل `file`، والحقلان `fmt` و`use_ml` اختياريان) |
+| `GET` | <span dir="ltr">`/api/alerts`</span> | قائمة التنبيهات، ويمكن تصفيتها بـ `?severity=critical` |
+| `GET` | <span dir="ltr">`/api/alerts/{id}`</span> | تفاصيل التنبيه مع الأدلة |
+| `GET` | <span dir="ltr">`/api/events`</span> | أحدث الأحداث، ويمكن تصفيتها بـ <span dir="ltr">`?source=web&ip=...`</span> |
+| `GET` | <span dir="ltr">`/api/stats`</span> | الإجماليات، والتوزيع حسب الخطورة، والخط الزمني، وأبرز المصادر |
+| `GET` | <span dir="ltr">`/api/health`</span> | فحص سلامة الخدمة |
+
+</div>
 
 ```bash
 curl -F "file=@/var/log/auth.log" -H "X-API-Key: $SENTINEL_API_KEY" http://127.0.0.1:8000/api/ingest
 ```
 
-## Configuration
+<div dir="rtl">
 
-| Variable | Purpose |
-|:---|:---|
-| `SENTINEL_DB` | SQLite database path (default `sentinel.db`) |
-| `SENTINEL_API_KEY` | Require this key in the `X-API-Key` header for uploads |
-| `SENTINEL_TELEGRAM_TOKEN`, `SENTINEL_TELEGRAM_CHAT_ID` | Send alerts to a Telegram chat |
-| `SENTINEL_DISCORD_WEBHOOK` | Send alerts to a Discord channel |
-| `SENTINEL_NOTIFY_MIN_SEVERITY` | Lowest severity that triggers a notification (default `high`) |
+## الإعدادات
 
-## Collecting Windows events
+| المتغير | الغرض |
+|---:|---:|
+| `SENTINEL_DB` | مسار قاعدة بيانات SQLite (الافتراضي `sentinel.db`) |
+| `SENTINEL_API_KEY` | يشترط وجود هذا المفتاح في ترويسة `X-API-Key` عند الرفع |
+| `SENTINEL_TELEGRAM_TOKEN`، `SENTINEL_TELEGRAM_CHAT_ID` | إرسال التنبيهات إلى محادثة في Telegram |
+| `SENTINEL_DISCORD_WEBHOOK` | إرسال التنبيهات إلى قناة في Discord |
+| `SENTINEL_NOTIFY_MIN_SEVERITY` | أدنى مستوى خطورة يرسل عنده إشعار (الافتراضي `high`) |
 
-Run in PowerShell as administrator to export recent Security events in the format Sentinel reads:
+## جمع أحداث Windows
+
+شغّل ما يلي في PowerShell بصلاحيات المسؤول لتصدير أحدث أحداث Security بالصيغة التي يقرؤها Sentinel:
+
+</div>
 
 ```powershell
 Get-WinEvent -LogName Security -MaxEvents 5000 | ForEach-Object {
@@ -184,36 +208,44 @@ Get-WinEvent -LogName Security -MaxEvents 5000 | ForEach-Object {
 } | Out-File security.jsonl -Encoding utf8
 ```
 
-Process command lines (event 4688) are only logged when "Include command line in process creation events" is enabled in Group Policy.
+<div dir="rtl">
 
-## Running the tests
+لا تظهر أسطر أوامر العمليات (الحدث 4688) في السجل إلا إذا كان الإعداد "Include command line in process creation events" مفعّلا في Group Policy.
+
+## تشغيل الاختبارات
+
+</div>
 
 ```bash
 pip install -e ".[dev]"
 pytest
 ```
 
-## Roadmap
+<div dir="rtl">
 
-- Live log tailing and syslog input
-- Sysmon and Linux auditd support
-- GeoIP and threat intelligence enrichment for source IPs
-- LLM-written incident summaries and response playbooks
-- PostgreSQL storage and Docker image
+## خارطة الطريق
 
-## Responsible use
+- متابعة السجلات مباشرة أثناء كتابتها، واستقبالها عبر syslog
+- دعم Sysmon، ودعم auditd في Linux
+- إثراء عناوين IP المصدر ببيانات GeoIP واستخبارات التهديدات
+- ملخصات للحوادث وplaybooks للاستجابة يكتبها LLM
+- التخزين في PostgreSQL، وصورة Docker
 
-Sentinel is a defensive tool. Run it on logs from systems you own or are authorized to monitor. The sample data uses the documentation IP ranges from RFC 5737 and does not point at real hosts.
+## الاستخدام المسؤول
 
-## Author
+إن Sentinel أداة دفاعية. شغّله على سجلات الأنظمة التي تملكها أو المصرّح لك بمراقبتها. وتستخدم البيانات التجريبية نطاقات عناوين IP المخصصة للتوثيق في RFC 5737، فلا تشير إلى أجهزة حقيقية.
 
-**Riyadh Alotaibi**, IT expert, AI specialist and database engineer based in Riyadh, Saudi Arabia.
+## المؤلف
+
+من تطوير **Riyadh Alotaibi**، خبير تقنية معلومات ومتخصص في الذكاء الاصطناعي ومهندس قواعد بيانات، مقيم في الرياض بالمملكة العربية السعودية.
 
 [![GitHub](https://img.shields.io/badge/GitHub-RiyadhAlotaibi-C8F58A?style=flat-square&labelColor=0F1311&logo=github&logoColor=C8F58A)](https://github.com/RiyadhAlotaibi)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Riyadh%20Alotaibi-C8F58A?style=flat-square&labelColor=0F1311&logo=linkedin&logoColor=C8F58A)](https://www.linkedin.com/in/RiyadhAlotaibi/)
 
-If you use Sentinel in your work or build on it, please keep the copyright notice and credit the original author.
+إذا استخدمت Sentinel في عملك أو بنيت عليه، فاحتفظ من فضلك بإشعار حقوق النشر واذكر المؤلف الأصلي.
 
-## License
+## الترخيص
 
-Copyright (c) 2026 Riyadh Alotaibi. Released under the [MIT License](LICENSE).
+حقوق النشر: Copyright (c) 2026 Riyadh Alotaibi. والمشروع منشور بموجب [MIT License](LICENSE).
+
+</div>
